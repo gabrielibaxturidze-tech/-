@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>სუფთა ლაგოდეხი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=FiraGO:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'FiraGO',sans-serif;background:#f5f8f5;color:#18352a}
+header{background:#103d2b;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:#9be7a9}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:#9be7a9}
+.hero{padding:75px 8%;background:linear-gradient(110deg,#103d2b,#28744b);color:white}
+.hero h1{font-size:clamp(32px,5vw,54px);margin-bottom:18px}
+.hero p{max-width:650px;line-height:1.9;color:#d8eee0}
+.btn{display:inline-block;background:#a9edaa;color:#12442d;padding:14px 23px;border:0;border-radius:9px;font-weight:700;cursor:pointer;text-decoration:none;margin-top:23px}
+section{padding:55px 7%}
+.section-title{font-size:27px;margin-bottom:12px}
+.subtitle{color:#718078;margin-bottom:25px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:15px;padding:24px;box-shadow:0 4px 18px #153e2510}
+.card h3{margin:12px 0;color:#20563b}
+.icon{font-size:30px}
+.card p{font-size:14px;color:#6b7b72;line-height:1.8}
+#map{height:390px;border-radius:14px;z-index:1}
+.notice{background:#fff8df;padding:14px;border-radius:10px;color:#765a16;font-size:13px;line-height:1.7;margin-bottom:15px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}
+td,th{padding:16px;text-align:left;border-bottom:1px solid #e9eee9;font-size:14px}
+th{background:#e5f3e8}
+form{background:white;padding:24px;border-radius:14px;max-width:600px;box-shadow:0 4px 18px #153e2510}
+input,select,textarea{width:100%;padding:13px;margin:9px 0 17px;border:1px solid #d8e3da;border-radius:8px;font:inherit}
+label{font-size:14px;font-weight:600}
+button{font-family:inherit}
+.result{font-size:20px;font-weight:700;color:#23814c;margin-top:12px}
+.ranking{display:flex;justify-content:space-between;padding:17px;background:white;margin:10px 0;border-radius:10px}
+footer{background:#103d2b;color:white;padding:35px 7%;line-height:2}
+.small{font-size:12px;color:#a8cbb5}
+@media(max-width:600px){
+header{padding:18px 5%}
+nav{gap:12px}
+.hero{padding:55px 6%}
+section{padding:40px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌿 სუფთა <span>ლაგოდეხი</span></div>
+<nav>
+<a href="#about">ჩვენ შესახებ</a>
+<a href="#map-section">რუკა</a>
+<a href="#schedule">გრაფიკი</a>
+<a href="#payment">გადახდა</a>
+<a href="#contact">კონტაქტი</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>ერთად შევქმნათ<br>სუფთა ლაგოდეხი!</h1>
+<p>სუფთა გარემო ჩვენი საერთო პასუხისმგებლობაა. ჩვენი პლატფორმის საშუალებით შეძლებ ნარჩენების გატანის გრაფიკის ნახვას, ურნების ადგილმდებარეობის მოძებნას, გადასახადის გამოთვლასა და პრობლემების შეტყობინებას.</p>
+<a href="#map-section" class="btn">გახსენით რუკა ↓</a>
+</div>
+
+<section id="about">
+<h2 class="section-title">ჩვენი მთავარი მიზანი</h2>
+<p class="subtitle">ლაგოდეხის მუნიციპალიტეტში სისუფთავის, გარემოს დაცვისა და ნარჩენების მართვის გაუმჯობესება.</p>
+<div class="cards">
+<div class="card"><div class="icon">🗑️</div><h3>ნარჩენების მართვა</h3><p>ნარჩენების შეგროვებისა და გატანის პროცესის გაუმჯობესება.</p></div>
+<div class="card"><div class="icon">🌳</div><h3>სუფთა გარემო</h3><p>ბუნების დაცვა და დაბინძურების შემცირება.</p></div>
+<div class="card"><div class="icon">🤝</div><h3>მოქალაქეების ჩართულობა</h3><p>მოსახლეობის მონაწილეობა დასუფთავების პროცესში.</p></div>
+<div class="card"><div class="icon">📱</div><h3>ციფრული სერვისები</h3><p>ყველა საჭირო ინფორმაციის ერთ სივრცეში თავმოყრა.</p></div>
+</div>
+</section>
+
+<section id="map-section">
+<h2 class="section-title">🗺️ ნარჩენების ინტერაქტიული რუკა</h2>
+<p class="subtitle">რუკაზე შესაძლებელია ნარჩენებთან დაკავშირებული ადგილების დათვალიერება.</p>
+<div class="notice">⚠️ რუკაზე არსებული ნიშნულები სადემონსტრაციოა და არ წარმოადგენს ლაგოდეხის მუნიციპალიტეტის მიერ დადასტურებულ ურნების ან ნაგავსაყრელების მისამართებს.</div>
+<div id="map"></div>
+</section>
+
+<section id="schedule">
+<h2 class="section-title">🚛 ნარჩენების გატანის გრაფიკი</h2>
+<p class="subtitle">გრაფიკის მაგალითი — ოფიციალური განრიგი მუნიციპალიტეტმა უნდა დაადასტუროს.</p>
+<table>
+<tr><th>დასახლება</th><th>დღე</th><th>დრო</th></tr>
+<tr><td>ლაგოდეხი</td><td>ორშაბათი</td><td>09:00 – 13:00</td></tr>
+<tr><td>ლაგოდეხი</td><td>ოთხშაბათი</td><td>09:00 – 13:00</td></tr>
+<tr><td>ლაგოდეხი</td><td>პარასკევი</td><td>09:00 – 13:00</td></tr>
+</table>
+</section>
+
+<section id="payment">
+<h2 class="section-title">💳 გადაიხადე ერთ წუთში</h2>
+<p class="subtitle">მარტივი გადახდის სისტემის სადემონსტრაციო გვერდი.</p>
+<div class="cards">
+<div class="card">
+<h3>გადასახადის კალკულატორი</h3>
+<label>აბონენტის ტიპი</label>
+<select id="type" onchange="calculate()">
+<option value="3">ოჯახი</option>
+<option value="10">მცირე ბიზნესი</option>
+<option value="20">საშუალო ბიზნესი</option>
+<option value="35">დიდი ბიზნესი</option>
+</select>
+<label>რაოდენობა</label>
+<input type="number" id="quantity" value="1" min="1" onchange="calculate()">
+<p>სავარაუდო თვიური გადასახადი:</p>
+<div class="result" id="total">3 ლარი</div>
+<p style="margin-top:12px">ეს თანხები მხოლოდ დემონსტრაციისთვისაა და ოფიციალურ ტარიფებს არ წარმოადგენს.</p>
+</div>
+<div class="card">
+<h3>🔐 აბონენტის კაბინეტი</h3>
+<p>მომავალში აქ შესაძლებელი იქნება პირადი მონაცემების, გადასახადებისა და გადახდის ისტორიის ნახვა.</p>
+<a href="#contact" class="btn">მიმართვა</a>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">📊 სად მიდის შენი გადახდილი თანხა?</h2>
+<p class="subtitle">მოქალაქეებს უნდა ჰქონდეთ ინფორმაცია, თუ როგორ გამოიყენება დასუფთავებისთვის გამოყოფილი თანხები.</p>
+<div class="cards">
+<div class="card"><div class="icon">🚛</div><h3>ნარჩენების გატანა</h3><p>ტრანსპორტირებისა და მომსახურების ხარჯები.</p></div>
+<div class="card"><div class="icon">🧹</div><h3>ქუჩების დასუფთავება</h3><p>საზოგადოებრივი სივრცეების მოვლა.</p></div>
+<div class="card"><div class="icon">♻️</div><h3>გადამუშავება</h3><p>ნარჩენების დახარისხებისა და გადამუშავების ხელშეწყობა.</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">🏆 ყველაზე სუფთა სოფელი</h2>
+<p class="subtitle">სადემონსტრაციო რეიტინგი. რეალური ქულები დადასტურებულ მონაცემებს უნდა დაეყრდნოს.</p>
+<div class="ranking"><span>🥇 ლაგოდეხი</span><b>შეფასება საჭიროა</b></div>
+<div class="ranking"><span>🥈 სოფელი 1</span><b>შეფასება საჭიროა</b></div>
+<div class="ranking"><span>🥉 სოფელი 2</span><b>შეფასება საჭიროა</b></div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">📩 მოგვწერე პრობლემა</h2>
+<p class="subtitle">შეგიძლია შეგვატყობინო ნაგვით დაბინძურებული ადგილის ან სხვა პრობლემის შესახებ.</p>
+<form onsubmit="report(event)">
+<label>შენი სახელი</label>
+<input id="name" required placeholder="შეიყვანე სახელი">
+<label>პრობლემის ტიპი</label>
+<select id="problem">
+<option>გადავსებული ურნა</option>
+<option>დაბინძურებული ტერიტორია</option>
+<option>ნარჩენების გატანის პრობლემა</option>
+<option>სხვა პრობლემა</option>
+</select>
+<label>აღწერა</label>
+<textarea id="description" rows="4" required placeholder="აღწერე პრობლემა..."></textarea>
+<button class="btn" type="submit">შეტყობინების გაგზავნა</button>
+<p id="message" class="result"></p>
+</form>
+</section>
+
+<footer>
+<h2>🌿 სუფთა ლაგოდეხი</h2>
+<p>სისუფთავე იწყება თითოეული ჩვენგანით!</p>
+<p class="small">სასწავლო პროექტის დემო ვერსია • 2026</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([41.826,46.276],13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+attribution:'&copy; OpenStreetMap'
+}).addTo(map);
+
+// მხოლოდ სადემონსტრაციო ნიშნულები
+L.marker([41.826,46.276]).addTo(map)
+.bindPopup('🗑️ სადემონსტრაციო ურნის ნიშნული');
+
+L.marker([41.831,46.285]).addTo(map)
+.bindPopup('♻️ სადემონსტრაციო შეგროვების პუნქტი');
+
+L.marker([41.819,46.266]).addTo(map)
+.bindPopup('🌳 სადემონსტრაციო გარემოსდაცვითი პუნქტი');
+
+function calculate(){
+ const price=Number(document.getElementById('type').value);
+ const amount=Math.max(1,Number(document.getElementById('quantity').value)||1);
+ document.getElementById('total').textContent=(price*amount)+' ლარი';
+}
+
+function report(event){
+ event.preventDefault();
+ document.getElementById('message').textContent=
+ 'მადლობა! შეტყობინება დემო რეჟიმში შეივსო.';
+}
+calculate();
+</script>
+</body>
+</html>
